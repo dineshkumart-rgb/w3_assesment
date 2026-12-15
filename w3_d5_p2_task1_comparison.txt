@@ -1,0 +1,12 @@
+=== MODEL COMPARISON TABLE ===
+| Model                      |   Val Acc |   Val Macro F1 |   Test Acc |   Test Macro F1 |   Train Time (s) |   Inference / Ticket (ms) |
+|:---------------------------|----------:|---------------:|-----------:|----------------:|-----------------:|--------------------------:|
+| TF-IDF + LogReg (Baseline) |    0.5294 |         0.3462 |     0.5072 |          0.3365 |            0.111 |                      0.02 |
+| DistilBERT (Fine-tuned)    |    0.5588 |         0.4688 |     0.5362 |          0.4367 |           22.372 |                     54.86 |
+
+=== 5-LINE JUSTIFICATION ===
+1. TF-IDF + LogisticRegression wins on training speed, CPU inference latency, and near-zero infrastructure cost for clear keyword or routine tickets.
+2. Fine-tuned DistilBERT captures deeper context and subtle phrasing when tickets have ambiguous wording or overlapping terms.
+3. For real-time support queues under tight latency and compute budgets, the lightweight baseline is already strong enough for straightforward cases.
+4. Selected deployment choice: TF-IDF + LogisticRegression as the default fast production model (or DistilBERT when GPU/latency budget allows higher nuance).
+5. This balances operational cost and sub-millisecond response time while keeping DistilBERT ready for high-ambiguity escalation.
