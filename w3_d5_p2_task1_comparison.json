@@ -1,0 +1,30 @@
+{
+  "table": [
+    {
+      "Model": "TF-IDF + LogReg (Baseline)",
+      "Val Acc": 0.5294,
+      "Val Macro F1": 0.3462,
+      "Test Acc": 0.5072,
+      "Test Macro F1": 0.3365,
+      "Train Time (s)": 0.111,
+      "Inference / Ticket (ms)": 0.02
+    },
+    {
+      "Model": "DistilBERT (Fine-tuned)",
+      "Val Acc": 0.5588,
+      "Val Macro F1": 0.4688,
+      "Test Acc": 0.5362,
+      "Test Macro F1": 0.4367,
+      "Train Time (s)": 22.372,
+      "Inference / Ticket (ms)": 54.86
+    }
+  ],
+  "justification": [
+    "1. TF-IDF + LogisticRegression wins on training speed, CPU inference latency, and near-zero infrastructure cost for clear keyword or routine tickets.",
+    "2. Fine-tuned DistilBERT captures deeper context and subtle phrasing when tickets have ambiguous wording or overlapping terms.",
+    "3. For real-time support queues under tight latency and compute budgets, the lightweight baseline is already strong enough for straightforward cases.",
+    "4. Selected deployment choice: TF-IDF + LogisticRegression as the default fast production model (or DistilBERT when GPU/latency budget allows higher nuance).",
+    "5. This balances operational cost and sub-millisecond response time while keeping DistilBERT ready for high-ambiguity escalation."
+  ],
+  "distilbert_finetuned": true
+}

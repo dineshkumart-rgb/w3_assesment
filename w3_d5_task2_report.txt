@@ -1,0 +1,33 @@
+Category: accuracy 1.00, macro F1 1.00 | Priority: accuracy 1.00, macro F1 1.00
+Bonus (Word+Char vs Word-only macro F1) -> Category: 1.00 vs 1.00 | Priority: 1.00 vs 1.00
+Best params -> Category: {'model': 'DummyClassifier (single/low class count)'} | Priority: {'model': 'DummyClassifier (single/low class count)'}
+
+--- CATEGORY Confusion Matrix (['General']) ---
+[[68]]
+
+--- Top 10 Confusing Tickets (category) ---
+[General -> General | margin=0.00 | guess: overlapping keywords/short text] 0.3273855098935393
+[General -> General | margin=0.00 | guess: overlapping keywords/short text] 0.44951161423961716
+[General -> General | margin=0.00 | guess: overlapping keywords/short text] 0.7704476558932623
+[General -> General | margin=0.00 | guess: overlapping keywords/short text] -0.4280922518752189
+[General -> General | margin=0.00 | guess: overlapping keywords/short text] -0.5502183562212962
+[General -> General | margin=0.00 | guess: overlapping keywords/short text] 0.2649023867397326
+[General -> General | margin=0.00 | guess: overlapping keywords/short text] -0.36844927068294825
+[General -> General | margin=0.00 | guess: overlapping keywords/short text] 1.3895986035082595
+[General -> General | margin=0.00 | guess: overlapping keywords/short text] -0.362768986759875
+[General -> General | margin=0.00 | guess: overlapping keywords/short text] 0.4466714722780801
+
+--- PRIORITY Confusion Matrix (['Medium']) ---
+[[68]]
+
+--- Top 10 Confusing Tickets (priority) ---
+[Medium -> Medium | margin=0.00 | guess: overlapping keywords/short text] 0.3273855098935393
+[Medium -> Medium | margin=0.00 | guess: overlapping keywords/short text] 0.44951161423961716
+[Medium -> Medium | margin=0.00 | guess: overlapping keywords/short text] 0.7704476558932623
+[Medium -> Medium | margin=0.00 | guess: overlapping keywords/short text] -0.4280922518752189
+[Medium -> Medium | margin=0.00 | guess: overlapping keywords/short text] -0.5502183562212962
+[Medium -> Medium | margin=0.00 | guess: overlapping keywords/short text] 0.2649023867397326
+[Medium -> Medium | margin=0.00 | guess: overlapping keywords/short text] -0.36844927068294825
+[Medium -> Medium | margin=0.00 | guess: overlapping keywords/short text] 1.3895986035082595
+[Medium -> Medium | margin=0.00 | guess: overlapping keywords/short text] -0.362768986759875
+[Medium -> Medium | margin=0.00 | guess: overlapping keywords/short text] 0.4466714722780801
