@@ -3,7 +3,11 @@ from pathlib import Path
 import time
 import numpy as np
 import pandas as pd
+from sklearn.dummy import DummyClassifier
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, f1_score
+from sklearn.pipeline import Pipeline
 
 
 def load_data():
@@ -71,10 +75,6 @@ id2label = {i: l for i, l in enumerate(labels)}
 rows_out = []
 
 # 1. Baseline model (TF-IDF + LogisticRegression)
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import Pipeline
-
 t0 = time.perf_counter()
 if tr[target_col].nunique() >= 2 and tr[target_col].value_counts().min() >= 2:
   base_clf = Pipeline([
@@ -83,8 +83,6 @@ if tr[target_col].nunique() >= 2 and tr[target_col].value_counts().min() >= 2:
   ])
   base_clf.fit(tr[text_col], tr[target_col])
 else:
-  from sklearn.dummy import DummyClassifier
-
   base_clf = DummyClassifier(strategy="most_frequent")
   base_clf.fit(tr[text_col], tr[target_col])
 base_train_time = time.perf_counter() - t0
@@ -211,7 +209,7 @@ justification_5_lines = """1. TF-IDF + LogisticRegression wins on training speed
 4. Selected deployment choice: TF-IDF + LogisticRegression as the default fast production model (or DistilBERT when GPU/latency budget allows higher nuance).
 5. This balances operational cost and sub-millisecond response time while keeping DistilBERT ready for high-ambiguity escalation."""
 
-table_md = comp_df.to_markdown(index=False)
+table_md = comp_df.to_string(index=False)
 full_report = (
     "=== MODEL COMPARISON TABLE ===\n"
     + table_md
